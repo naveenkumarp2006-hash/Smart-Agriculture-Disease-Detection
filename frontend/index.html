@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart Agriculture</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .main-content {
+            min-width: 0;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h2 {
+            font-size: 34px;
+            letter-spacing: 1px;
+        }
+
+        .topbar p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .profile-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #dff1ff;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 10px 17px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .logout-btn:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+        .welcome {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #dff1ff, #f4faff 65%, #e8f7ff);
+            border: 1px solid #cce7f8;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .welcome::after {
+            content: "🌱";
+            position: absolute;
+            right: 45px;
+            top: 15px;
+            font-size: 105px;
+            opacity: .12;
+            pointer-events: none;
+        }
+
+        .welcome h2 {
+            font-size: 39px;
+            margin-bottom: 12px;
+            color: #145b88;
+        }
+
+        .welcome p {
+            color: #58758b;
+            line-height: 1.8;
+            max-width: 580px;
+            margin-bottom: 22px;
+        }
+
+        .scan-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--primary);
+            color: white;
+            padding: 12px 23px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .scan-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .section-heading {
+            font-size: 29px;
+            margin: 28px 0 18px;
+            letter-spacing: 1px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stats .card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 23px;
+            box-shadow: var(--shadow);
+            transition: .25s;
+        }
+
+        .stats .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(35, 100, 150, .12);
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 17px;
+            background: #eaf6ff;
+        }
+
+        .stats .card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 9px;
+        }
+
+        .stats .card h2 {
+            font-size: 36px;
+            color: var(--primary-dark);
+            overflow-wrap: anywhere;
+        }
+
+        .stats .card p {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr;
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h3 {
+            font-size: 25px;
+        }
+
+        .panel-tag {
+            background: var(--light-blue);
+            color: var(--primary-dark);
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .panel table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+        }
+
+        .panel th {
+            background: #f0f8ff;
+            color: var(--primary-dark);
+            text-align: left;
+            padding: 14px;
+            font-size: 12px;
+        }
+
+        .panel td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dark);
+            font-size: 12px;
+        }
+
+        .panel tr:hover td {
+            background: #f8fcff;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            background: #f7fbff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 16px;
+            margin-bottom: 13px;
+            transition: .25s;
+        }
+
+        .quick-link:hover {
+            background: var(--light-blue);
+            transform: translateX(4px);
+            border-color: #b5dff7;
+        }
+
+        .quick-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e3f3ff;
+            border-radius: 11px;
+            font-size: 20px;
+        }
+
+        .quick-link strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .quick-link span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .status-message {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        footer {
+            margin-top: 35px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        @media(max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome {
+                padding: 23px;
+            }
+
+            .welcome h2 {
+                font-size: 31px;
+            }
+
+            .welcome::after {
+                right: 10px;
+                font-size: 70px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🌱 Smart Agriculture</h2>
+
+        <nav>
+            <a href="index.html" class="active">🏠 Dashboard</a>
+            <a href="pages/scanner.html">🔍 Disease Scanner</a>
+            <a href="pages/history.html">📋 Prediction History</a>
+            <a href="pages/statistics.html">📊 Statistics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" id="sidebarLogout">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>AI-Based Plant Disease Detection System</p>
+            </div>
+
+            <div class="profile-area">
+                <div class="avatar" id="avatar">N</div>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2 id="welcomeMessage">Welcome to Smart Agriculture!</h2>
+
+            <p>
+                Monitor your plant health, identify crop diseases using
+                artificial intelligence, and manage your prediction history
+                from one place.
+            </p>
+
+            <a href="pages/scanner.html" class="scan-btn">
+                + Scan a Plant
+            </a>
+        </section>
+
+        <h3 class="section-heading">Prediction Overview</h3>
+
+        <section class="stats">
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Total Predictions</h3>
+                <h2 id="totalPredictions">0</h2>
+                <p>All predictions made</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌿</div>
+                <h3>Healthy Plants</h3>
+                <h2 id="healthyPredictions">0</h2>
+                <p>Healthy leaf predictions</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🦠</div>
+                <h3>Disease Detected</h3>
+                <h2 id="diseasePredictions">0</h2>
+                <p>Disease predictions</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h3>Most Detected</h3>
+                <h2 id="mostDetected">-</h2>
+                <p>Most frequently predicted class</p>
+            </div>
+
+        </section>
+
+        <div class="content-grid">
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>Recent Activity</h3>
+                    <span class="panel-tag">LATEST 5</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Disease</th>
+                                <th>Confidence</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentActivity">
+                            <tr>
+                                <td colspan="3">Loading predictions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="dashboardMessage" class="status-message">
+                    Loading dashboard...
+                </p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>Quick Access</h3>
+                </div>
+
+                <a href="pages/scanner.html" class="quick-link">
+                    <div class="quick-icon">🔍</div>
+                    <div>
+                        <strong>Disease Scanner</strong>
+                        <span>Upload and analyze plant leaf images.</span>
+                    </div>
+                </a>
+
+                <a href="pages/history.html" class="quick-link">
+                    <div class="quick-icon">📋</div>
+                    <div>
+                        <strong>Prediction History</strong>
+                        <span>View your previous predictions.</span>
+                    </div>
+                </a>
+
+                <a href="pages/statistics.html" class="quick-link">
+                    <div class="quick-icon">📊</div>
+                    <div>
+                        <strong>Statistics</strong>
+                        <span>Explore prediction statistics.</span>
+                    </div>
+                </a>
+            </section>
+
+        </div>
+
+        <footer>
+            Smart Agriculture Disease Detection System | AI Powered
+        </footer>
+
+    </main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:5000";
+
+async function loadDashboard() {
+    try {
+        const userResponse = await fetch(`${API_URL}/me`, {
+            credentials: "include"
+        });
+
+        if (!userResponse.ok) {
+            window.location.href = "pages/login.html";
+            return;
+        }
+
+        const userData = await userResponse.json();
+
+        const email =
+            userData.user?.email ||
+            userData.email ||
+            "User";
+
+        document.getElementById("welcomeMessage").textContent =
+            `Welcome, ${email}!`;
+
+        document.getElementById("avatar").textContent =
+            email.charAt(0).toUpperCase();
+
+        const historyResponse = await fetch(`${API_URL}/history`, {
+            credentials: "include"
+        });
+
+        if (!historyResponse.ok) {
+            throw new Error("Unable to load prediction history");
+        }
+
+        const historyData = await historyResponse.json();
+
+        const records = Array.isArray(historyData)
+            ? historyData
+            : (historyData.history || historyData.records || []);
+
+        const total = records.length;
+
+        const healthy = records.filter(item =>
+            (item.disease || "").toLowerCase().includes("healthy")
+        ).length;
+
+        const disease = total - healthy;
+
+        const counts = {};
+
+        records.forEach(item => {
+            const name = item.disease || "Unknown";
+            counts[name] = (counts[name] || 0) + 1;
+        });
+
+        const mostDetected = Object.keys(counts).length
+            ? Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])[0][0]
+            : "-";
+
+        document.getElementById("totalPredictions").textContent = total;
+        document.getElementById("healthyPredictions").textContent = healthy;
+        document.getElementById("diseasePredictions").textContent = disease;
+        document.getElementById("mostDetected").textContent = mostDetected;
+
+        const tbody = document.getElementById("recentActivity");
+        tbody.innerHTML = "";
+
+        const recentRecords = [...records].slice(0, 5);
+
+        if (recentRecords.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3">No predictions available yet.</td>
+                </tr>
+            `;
+        } else {
+            recentRecords.forEach(item => {
+                const row = document.createElement("tr");
+
+                const diseaseCell = document.createElement("td");
+                diseaseCell.textContent = item.disease || "Unknown";
+
+                const confidenceCell = document.createElement("td");
+                const confidence = Number(item.confidence);
+
+                confidenceCell.textContent =
+                    Number.isFinite(confidence)
+                        ? `${(confidence <= 1 ? confidence * 100 : confidence).toFixed(2)}%`
+                        : "-";
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = item.created_at || item.timestamp || "-";
+
+                row.appendChild(diseaseCell);
+                row.appendChild(confidenceCell);
+                row.appendChild(dateCell);
+
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById("dashboardMessage").textContent =
+            "Your dashboard is up to date.";
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        document.getElementById("dashboardMessage").textContent =
+            "Unable to load dashboard information.";
+    }
+}
+
+async function logoutUser() {
+    try {
+        const response = await fetch(`${API_URL}/logout`, {
+            method: "POST",
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            alert("Logout failed. Please try again.");
+            return;
+        }
+
+        window.location.href = "pages/login.html";
+
+    } catch (error) {
+        console.error("Logout error:", error);
+        alert("Unable to connect to the server.");
+    }
+}
+
+document.getElementById("logoutBtn")
+    .addEventListener("click", logoutUser);
+
+document.getElementById("sidebarLogout")
+    .addEventListener("click", event => {
+        event.preventDefault();
+        logoutUser();
+    });
+
+loadDashboard();
+</script>
+
+</body>
+</html>

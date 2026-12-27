@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | Smart Agriculture</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .history-heading {
+            margin-bottom: 25px;
+        }
+
+        .history-heading h2 {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .history-heading p {
+            color: var(--text-muted);
+        }
+
+        .history-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .history-heading-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .history-heading-row h3 {
+            color: var(--text-dark);
+        }
+
+        .refresh-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .refresh-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .total-card {
+            background: var(--light-blue);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .total-card p {
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .total-card h2 {
+            color: var(--primary-dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: var(--light-blue);
+            color: var(--primary-dark);
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        tr:hover td {
+            background: #f7fbff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🌱 Smart Agriculture</h2>
+
+        <nav>
+            <a href="../index.html">🏠 Dashboard</a>
+            <a href="scanner.html">🔍 Disease Scanner</a>
+            <a href="history.html" class="active">📋 Prediction History</a>
+            <a href="statistics.html">📊 Statistics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Prediction History</h2>
+                <p>AI-Based Plant Disease Detection System</p>
+            </div>
+            <div class="profile">🌿</div>
+        </header>
+
+        <section class="history-heading">
+            <h2>Your Prediction History</h2>
+            <p>View and monitor your previous plant disease predictions.</p>
+        </section>
+
+        <section class="history-card">
+
+            <div class="total-card">
+                <p>Total Predictions</p>
+                <h2 id="totalRecords">0</h2>
+            </div>
+
+            <div class="history-heading-row">
+                <h3>Recent Prediction Records</h3>
+
+                <button class="refresh-btn" onclick="loadHistory()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Disease</th>
+                        <th>Confidence</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Records are loaded by history.js -->
+                </tbody>
+            </table>
+
+        </section>
+
+        <footer>
+            Smart Agriculture Disease Detection System | AI Powered
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/history.js"></script>
+<script src="../js/logout.js"></script>
+
+</body>
+</html>

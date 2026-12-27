@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+.venv/
+venv/
+ai_venv/
+tf_venv/
+
+# Dataset and training
+dataset/
+training/
+evaluation_results/
+reports/
+
+# Local databases and uploaded images
+backend/database/
+backend/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Experimental models not used by the application
+models/plant_filter.keras
+models/plant_filter_finetuned.keras
+models/plant_filter_classes.json
+models/plant_filter_threshold.json
+models/plant_disease_model.keras
+models/plant_disease_model_expanded.keras
+models/class_names_expanded.json

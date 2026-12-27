@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Scanner | Smart Agriculture</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .scanner-heading { margin-bottom: 25px; }
+        .scanner-heading h2 {
+            color: var(--text-dark);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .scanner-heading p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .scanner-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+        .scanner-intro {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .scanner-intro h3 {
+            color: var(--text-dark);
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+        .scanner-intro p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .upload-area {
+            background: linear-gradient(145deg, #f5fbff, #eaf6ff);
+            border: 2px dashed #91c5e8;
+            border-radius: 16px;
+            padding: 35px 20px;
+            text-align: center;
+        }
+        .upload-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 20px;
+            font-size: 38px;
+        }
+        .upload-area h3 {
+            color: var(--text-dark);
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+        .upload-area p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .file-input { display: none; }
+        .choose-btn, .camera-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            margin: 5px;
+        }
+        .camera-btn { background: #16865a; }
+        .camera-section {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background: #f5faff;
+            border: 1px solid #d9ebf8;
+            border-radius: 14px;
+            text-align: center;
+        }
+        #cameraVideo {
+            width: 100%;
+            max-height: 380px;
+            background: #17232c;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+        .camera-actions { margin-top: 14px; }
+        .capture-btn {
+            background: #16865a;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .stop-camera-btn {
+            background: #d94b4b;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            margin-left: 7px;
+        }
+        .camera-message {
+            margin-top: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .file-note {
+            display: block;
+            margin-top: 15px;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+        .preview-section {
+            margin-top: 25px;
+            text-align: center;
+        }
+        .preview-title {
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        #preview {
+            display: none;
+            max-width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            margin: 0 auto;
+            padding: 8px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+        .predict-btn {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #1685c5, #08669f);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .predict-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 13px;
+            background: #f1f8fe;
+            border: 1px solid #d9ebf8;
+            color: var(--text-dark);
+            min-height: 65px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+        .prediction-result h2 { margin-bottom: 18px; }
+        .result-summary, .treatment-section {
+            background: white;
+            padding: 18px;
+            margin-top: 15px;
+            border: 1px solid #d9ebf8;
+            border-radius: 12px;
+        }
+        .result-summary h3, .treatment-section h3 {
+            color: #0878bd;
+            margin-bottom: 12px;
+        }
+        .treatment-section h3 { font-size: 17px; }
+        .treatment-section ul { padding-left: 22px; }
+        .treatment-section li { margin-bottom: 9px; }
+        .result-note {
+            margin-top: 18px;
+            padding: 13px;
+            background: #fff8e8;
+            border-left: 4px solid #e8a52b;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+        .info {
+            margin-top: 25px;
+            padding: 17px;
+            background: #f5faff;
+            border-left: 4px solid var(--primary);
+            border-radius: 9px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .info strong {
+            display: block;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+        .info p { margin: 0; }
+        @media (max-width: 600px) {
+            .scanner-card { padding: 20px; }
+            .scanner-heading h2 { font-size: 23px; }
+            .upload-area { padding: 30px 15px; }
+            .stop-camera-btn { margin: 8px 0 0; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🌱 Smart Agriculture</h2>
+        <nav>
+            <a href="../index.html">🏠 Dashboard</a>
+            <a href="scanner.html" class="active">🔍 Disease Scanner</a>
+            <a href="history.html">📋 Prediction History</a>
+            <a href="statistics.html">📊 Statistics</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Disease Scanner</h2>
+                <p>AI-Based Plant Disease Detection System</p>
+            </div>
+            <div class="profile">🌿</div>
+        </header>
+
+        <section class="scanner-heading">
+            <h2>Plant Disease Detection</h2>
+            <p>Analyze your plant leaf using our AI-powered detection model.</p>
+        </section>
+
+        <section class="scanner-card">
+
+            <div class="scanner-intro">
+                <h3>Start Your Plant Health Analysis</h3>
+                <p>Upload a leaf image or capture one using your camera.</p>
+            </div>
+
+            <div class="upload-area">
+
+                <div class="upload-icon">🌿</div>
+
+                <h3>Upload or Capture Plant Leaf Image</h3>
+                <p>Choose an existing image or use your device camera.</p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    class="file-input"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                >
+
+                <label for="imageInput" class="choose-btn">
+                    + Choose Image
+                </label>
+
+                <button type="button" id="openCameraBtn" class="camera-btn">
+                    📷 Open Camera
+                </button>
+
+                <span class="file-note">
+                    Supported formats: JPG, JPEG and PNG. Maximum size: 5 MB.
+                </span>
+
+            </div>
+
+            <div class="camera-section" id="cameraSection">
+
+                <h3>Live Camera</h3>
+
+                <video id="cameraVideo" autoplay playsinline muted></video>
+
+                <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+                <div class="camera-actions">
+                    <button type="button" id="captureBtn" class="capture-btn">
+                        📸 Capture Photo
+                    </button>
+
+                    <button type="button" id="stopCameraBtn" class="stop-camera-btn">
+                        Stop Camera
+                    </button>
+                </div>
+
+                <p id="cameraMessage" class="camera-message" aria-live="polite">
+                    Position the leaf clearly inside the camera view.
+                </p>
+
+            </div>
+
+            <div class="preview-section">
+                <p class="preview-title">Selected Image Preview</p>
+                <img id="preview" alt="Selected plant leaf preview">
+            </div>
+
+            <button id="predictBtn" class="predict-btn" disabled>
+                🔍 Analyze Plant
+            </button>
+
+            <div id="result" aria-live="polite">
+                <p class="result-heading">Prediction Result</p>
+                <p>Your plant disease detection result will appear here.</p>
+            </div>
+
+            <div class="info">
+                <strong>💡 Tips for Accurate Detection</strong>
+                <p>
+                    • Use a clear and well-lit photograph.<br>
+                    • Make sure the plant leaf is clearly visible.<br>
+                    • Avoid blurry, dark or damaged photographs.<br>
+                    • Use one leaf per image whenever possible.
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            Smart Agriculture Disease Detection System | AI Powered
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/scanner.js?v=4"></script>
+<script src="../js/logout.js"></script>
+
+</body>
+</html>
