@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farming Tips | Smart Agriculture</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .main-content { padding: 30px; min-width: 0; }
+        .page-heading { margin-bottom: 25px; }
+        .page-heading h2 { font-size: 28px; color: var(--primary-dark); }
+        .page-heading p { color: var(--text-muted); margin-top: 8px; }
+
+        .tips-intro {
+            background: linear-gradient(115deg, #e1f5e8, #f4fff6);
+            border: 1px solid #ccebd5;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .tips-intro h2 { color: #176b3a; margin-bottom: 10px; }
+        .tips-intro p { color: #52745d; line-height: 1.7; }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .tip-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .tip-card h3 {
+            color: var(--primary-dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .tip-card ul { padding-left: 20px; }
+
+        .tip-card li {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 7px;
+        }
+
+        .important-note {
+            background: #fff8e7;
+            border-left: 4px solid #e6a23c;
+            border-radius: 9px;
+            padding: 17px;
+            margin-top: 22px;
+            color: #795b20;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .main-content { padding: 18px 13px; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🌱 Smart Agriculture</h2>
+
+        <nav>
+            <a href="../index.html">📊 Dashboard</a>
+            <a href="scanner.html">🔬 Disease Scanner</a>
+            <a href="history.html">📋 Prediction History</a>
+            <a href="statistics.html">📈 Statistics</a>
+            <a href="crops.html">🌾 Crop Recommendation</a>
+            <a href="farming-tips.html" class="active">🌱 Farming Tips</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-heading">
+            <h2>🌱 Farming Tips and Suggestions</h2>
+            <p>Simple guidance to help farmers maintain healthy crops.</p>
+        </header>
+
+        <section class="tips-intro">
+            <h2>🌾 Grow Healthy Crops, Improve Farming</h2>
+            <p>
+                Good farming practices help protect crops, improve soil
+                health and reduce unnecessary costs. Follow these general
+                suggestions and adapt them to your crop and local conditions.
+            </p>
+        </section>
+
+        <section class="tips-grid">
+
+            <article class="tip-card">
+                <div class="tip-icon">💧</div>
+                <h3>Water Management</h3>
+                <ul>
+                    <li>Check soil moisture before watering.</li>
+                    <li>Avoid overwatering and waterlogging.</li>
+                    <li>Water crops according to their growth stage.</li>
+                    <li>Use drip irrigation where suitable.</li>
+                    <li>Prefer watering during cooler parts of the day.</li>
+                </ul>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🌱</div>
+                <h3>Soil Health</h3>
+                <ul>
+                    <li>Test soil before selecting fertilizers.</li>
+                    <li>Maintain suitable soil pH for your crop.</li>
+                    <li>Use well-decomposed organic manure.</li>
+                    <li>Practice crop rotation where appropriate.</li>
+                    <li>Avoid excessive fertilizer application.</li>
+                </ul>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🐛</div>
+                <h3>Disease and Pest Prevention</h3>
+                <ul>
+                    <li>Inspect leaves and stems regularly.</li>
+                    <li>Remove severely infected plant parts safely.</li>
+                    <li>Maintain proper spacing between plants.</li>
+                    <li>Clean farming tools regularly.</li>
+                    <li>Use recommended pest management methods.</li>
+                </ul>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🌾</div>
+                <h3>Crop Management</h3>
+                <ul>
+                    <li>Select seeds suitable for your local climate.</li>
+                    <li>Use healthy and certified seeds.</li>
+                    <li>Follow recommended planting distances.</li>
+                    <li>Remove weeds at suitable growth stages.</li>
+                    <li>Harvest crops at the appropriate maturity.</li>
+                </ul>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">🌦️</div>
+                <h3>Weather Management</h3>
+                <ul>
+                    <li>Check weather forecasts before field operations.</li>
+                    <li>Prepare drainage before heavy rainfall.</li>
+                    <li>Protect young plants during extreme weather.</li>
+                    <li>Adjust irrigation according to rainfall.</li>
+                    <li>Follow local agricultural weather advisories.</li>
+                </ul>
+            </article>
+
+            <article class="tip-card">
+                <div class="tip-icon">♻️</div>
+                <h3>Sustainable Farming</h3>
+                <ul>
+                    <li>Use compost and organic matter appropriately.</li>
+                    <li>Reduce unnecessary chemical applications.</li>
+                    <li>Conserve water and protect soil.</li>
+                    <li>Use integrated pest management practices.</li>
+                    <li>Avoid burning crop residues where alternatives exist.</li>
+                </ul>
+            </article>
+
+        </section>
+
+        <div class="important-note">
+            <strong>Important:</strong> These are general farming suggestions.
+            Actual recommendations depend on crop variety, soil conditions,
+            season and local climate. Consult your local agricultural
+            extension officer for crop-specific guidance.
+        </div>
+
+        <footer style="text-align:center; margin-top:30px; color:var(--text-muted); font-size:11px;">
+            Smart Agriculture Disease Detection System | Farming Guidance
+        </footer>
+
+    </main>
+</div>
+</body>
+</html>

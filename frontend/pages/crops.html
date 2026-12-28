@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation | Smart Agriculture</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .crop-container {
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .crop-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        .crop-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .crop-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .crop-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .crop-btn {
+            background: #16834a;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .crop-btn:hover {
+            background: #106638;
+        }
+
+        .crop-result {
+            padding: 15px;
+            margin-top: 12px;
+            border: 1px solid #dce8df;
+            border-radius: 10px;
+        }
+
+        .crop-result h3 {
+            margin: 0 0 8px;
+            color: #16834a;
+        }
+
+        .crop-message {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .crop-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>🌱 Smart Agriculture</h2>
+
+        <nav>
+            <a href="../index.html">🏠 Dashboard</a>
+            <a href="scanner.html">🔍 Disease Scanner</a>
+            <a href="history.html">📋 Prediction History</a>
+            <a href="statistics.html">📊 Statistics</a>
+            <a href="crops.html" class="active">🌾 Crop Recommendation</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout-link">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Crop Recommendation System</h2>
+                <p>Find suitable crops using soil and weather conditions.</p>
+            </div>
+        </header>
+
+        <div class="crop-container">
+
+            <section class="crop-card">
+                <h2>Enter Soil and Weather Details</h2>
+                <p>Enter your field measurements to receive crop suggestions.</p>
+
+                <form id="cropForm">
+
+                    <div class="crop-form">
+
+                        <div>
+                            <label>Temperature (°C)</label>
+                            <input type="number" name="temperature"
+                                   min="-10" max="60" step="any" required>
+                        </div>
+
+                        <div>
+                            <label>Humidity (%)</label>
+                            <input type="number" name="humidity"
+                                   min="0" max="100" step="any" required>
+                        </div>
+
+                        <div>
+                            <label>Rainfall (mm)</label>
+                            <input type="number" name="rainfall"
+                                   min="0" max="1000" step="any" required>
+                        </div>
+
+                        <div>
+                            <label>Soil pH</label>
+                            <input type="number" name="ph"
+                                   min="0" max="14" step="any" required>
+                        </div>
+
+                        <div>
+                            <label>Nitrogen (N)</label>
+                            <input type="number" name="nitrogen"
+                                   min="0" max="300" step="any" required>
+                        </div>
+
+                        <div>
+                            <label>Phosphorus (P)</label>
+                            <input type="number" name="phosphorus"
+                                   min="0" max="300" step="any" required>
+                        </div>
+
+                        <div>
+                            <label>Potassium (K)</label>
+                            <input type="number" name="potassium"
+                                   min="0" max="300" step="any" required>
+                        </div>
+
+                    </div>
+
+                    <button class="crop-btn" type="submit">
+                        Recommend Crops
+                    </button>
+
+                    <p id="message" class="crop-message"></p>
+
+                </form>
+            </section>
+
+            <section class="crop-card">
+                <h2>Recommended Crops</h2>
+                <div id="results">
+                    Enter your field details to see recommendations.
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:5000";
+
+document.getElementById("cropForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const form = event.target;
+    const message = document.getElementById("message");
+    const results = document.getElementById("results");
+
+    const data = Object.fromEntries(new FormData(form));
+
+    for (const key in data) {
+        data[key] = Number(data[key]);
+    }
+
+    message.textContent = "Finding suitable crops...";
+    results.innerHTML = "";
+
+    try {
+
+        const response = await fetch(`${API_URL}/recommend-crops`, {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Recommendation failed.");
+        }
+
+        message.textContent = "Recommendations generated successfully!";
+
+        results.innerHTML = "";
+
+        result.recommendations.forEach((crop, index) => {
+
+            const card = document.createElement("div");
+            card.className = "crop-result";
+
+            const heading = document.createElement("h3");
+            heading.textContent = `${index + 1}. ${crop.crop}`;
+
+            const score = document.createElement("p");
+            score.textContent = `Suitability score: ${crop.suitability}%`;
+
+            const status = document.createElement("p");
+            status.textContent = crop.message;
+
+            card.append(heading, score, status);
+            results.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        results.textContent = "Unable to generate recommendations.";
+
+    }
+});
+</script>
+
+</body>
+</html>

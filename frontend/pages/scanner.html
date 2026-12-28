@@ -231,14 +231,16 @@
 
     <aside class="sidebar">
         <h2>🌱 Smart Agriculture</h2>
+
         <nav>
-            <a href="../index.html">🏠 Dashboard</a>
-            <a href="scanner.html" class="active">🔍 Disease Scanner</a>
-            <a href="history.html">📋 Prediction History</a>
-            <a href="statistics.html">📊 Statistics</a>
+            <a href="../index.html" data-i18n="dashboard">📊 Dashboard</a>
+            <a href="scanner.html" class="active" data-i18n="scanner">🔍 Disease Scanner</a>
+            <a href="history.html" data-i18n="history">📋 Prediction History</a>
+            <a href="statistics.html" data-i18n="statistics">📊 Statistics</a>
         </nav>
+
         <div class="sidebar-bottom">
-            <a href="login.html" class="logout-link">↪ Logout</a>
+            <a href="login.html" class="logout-link" data-i18n="logout">↪ Logout</a>
         </div>
     </aside>
 
@@ -246,7 +248,7 @@
 
         <header class="topbar">
             <div>
-                <h2>Disease Scanner</h2>
+                <h2 data-i18n="scanner">Disease Scanner</h2>
                 <p>AI-Based Plant Disease Detection System</p>
             </div>
             <div class="profile">🌿</div>
@@ -331,25 +333,27 @@
             </div>
 
             <div class="info">
-                <strong>💡 Tips for Accurate Detection</strong>
+                <strong data-i18n="tips">💡 Tips for Accurate Detection</strong>
                 <p>
-                    • Use a clear and well-lit photograph.<br>
-                    • Make sure the plant leaf is clearly visible.<br>
-                    • Avoid blurry, dark or damaged photographs.<br>
-                    • Use one leaf per image whenever possible.
+                    • <span data-i18n="tip1">Use a clear and well-lit photograph.</span><br>
+                    • <span data-i18n="tip2">Make sure the plant leaf is clearly visible.</span><br>
+                    • <span data-i18n="tip3">Avoid blurry, dark or damaged photographs.</span><br>
+                    • <span data-i18n="tip4">Use one leaf per image whenever possible.</span>
                 </p>
             </div>
 
         </section>
 
-        <footer>
+        <footer data-i18n="footer">
             Smart Agriculture Disease Detection System | AI Powered
         </footer>
 
     </main>
 </div>
 
-<script src="../js/scanner.js?v=4"></script>
+<!-- Load language support before scanner functionality -->
+<script src="../js/language.js?v=1"></script>
+<script src="../js/scanner.js?v=6"></script>
 <script src="../js/logout.js"></script>
 
 </body>
