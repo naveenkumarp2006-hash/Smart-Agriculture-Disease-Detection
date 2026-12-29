@@ -1,7 +1,7 @@
 
 "use strict";
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://smart-agriculture-backend-pavm.onrender.com";
 
 const imageInput = document.getElementById("imageInput");
 const preview = document.getElementById("preview");
@@ -292,9 +292,6 @@ const DISEASE_NAMES = {
 // ==================================================
 // 3. DISEASE INFORMATION TRANSLATIONS
 // ==================================================
-
-// Exact English sentences from treatment_data.py
-// and recommendations.py are translated here.
 
 const CONTENT_TRANSLATIONS = {
     "Small water-soaked spots that become dark brown or black on leaves.":{

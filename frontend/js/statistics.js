@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://smart-agriculture-backend-pavm.onrender.com";
 
 async function loadStatistics() {
     setText("statsMessage", "Loading statistics...");
@@ -45,7 +45,6 @@ async function loadStatistics() {
 
         records.forEach(record => {
             const disease = record.predicted_disease || "Unknown";
-
             counts[disease] = (counts[disease] || 0) + 1;
         });
 
@@ -62,18 +61,10 @@ async function loadStatistics() {
         setText("diseasePredictions", diseased);
         setText("mostDetected", formatDiseaseName(mostDetected));
 
-        setText(
-            "healthyPercentage",
-            `${healthyPercent.toFixed(1)}%`
-        );
-
-        setText(
-            "diseasedPercentage",
-            `${diseasedPercent.toFixed(1)}%`
-        );
+        setText("healthyPercentage", `${healthyPercent.toFixed(1)}%`);
+        setText("diseasedPercentage", `${diseasedPercent.toFixed(1)}%`);
 
         updateHealthChart(healthyPercent, diseasedPercent);
-
         updateDiseaseChart(counts, total);
 
         setText(
@@ -143,8 +134,7 @@ function updateDiseaseChart(counts, total) {
         diseaseName.textContent = formatDiseaseName(disease);
 
         const countText = document.createElement("strong");
-        countText.textContent =
-            `${count} (${percentage.toFixed(1)}%)`;
+        countText.textContent = `${count} (${percentage.toFixed(1)}%)`;
 
         label.appendChild(diseaseName);
         label.appendChild(countText);
@@ -160,16 +150,13 @@ function updateDiseaseChart(counts, total) {
 
         fill.style.width = `${percentage}%`;
         fill.style.height = "100%";
-        fill.style.background =
-            "linear-gradient(90deg, #93c5fd, #2563eb)";
+        fill.style.background = "linear-gradient(90deg, #93c5fd, #2563eb)";
         fill.style.borderRadius = "10px";
         fill.style.transition = "width 0.5s ease";
 
         bar.appendChild(fill);
-
         item.appendChild(label);
         item.appendChild(bar);
-
         chart.appendChild(item);
     });
 }
