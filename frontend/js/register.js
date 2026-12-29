@@ -2,10 +2,10 @@
 const API_URL = "https://smart-agriculture-backend-pavm.onrender.com";
 
 const registerForm = document.getElementById("registerForm");
-const message = document.getElementById("message");
-const registerBtn = document.getElementById("registerBtn");
+const message = document.getElementById("registerMessage");
+const registerBtn = registerForm.querySelector('button[type="submit"]');
 
-registerForm.addEventListener("submit", async function(event) {
+registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const username = document.getElementById("username").value.trim();
@@ -13,7 +13,12 @@ registerForm.addEventListener("submit", async function(event) {
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    // Check password confirmation
+    if (!username || !email || !password || !confirmPassword) {
+        message.textContent = "Please fill in all fields.";
+        message.style.color = "red";
+        return;
+    }
+
     if (password !== confirmPassword) {
         message.textContent = "Passwords do not match.";
         message.style.color = "red";
@@ -28,7 +33,7 @@ registerForm.addEventListener("submit", async function(event) {
 
     registerBtn.disabled = true;
     message.textContent = "Creating your account...";
-    message.style.color = "black";
+    message.style.color = "#0284c7";
 
     try {
         const response = await fetch(`${API_URL}/register`, {
@@ -59,7 +64,9 @@ registerForm.addEventListener("submit", async function(event) {
         }, 1500);
 
     } catch (error) {
-        message.textContent = error.message;
+        console.error("Registration error:", error);
+
+        message.textContent = error.message || "Unable to connect to the server.";
         message.style.color = "red";
 
     } finally {
