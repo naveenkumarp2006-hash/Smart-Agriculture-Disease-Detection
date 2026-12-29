@@ -1,3 +1,4 @@
+
 import os
 import json
 import uuid
@@ -26,9 +27,15 @@ from auth import (
 )
 
 from treatment_data import TREATMENT_DATA
+from recommendations import get_detailed_recommendation
+
+from crop_routes import crop_bp
 
 
 app = Flask(__name__)
+
+# Register crop recommendation routes
+app.register_blueprint(crop_bp)
 
 # Application configuration
 app.secret_key = os.environ.get(
@@ -36,14 +43,25 @@ app.secret_key = os.environ.get(
     "development-secret-key-change-before-deployment"
 )
 
+# Detect Render deployment
+IS_RENDER = bool(os.environ.get("RENDER_EXTERNAL_URL"))
+
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SAMESITE"] = (
+    "None" if IS_RENDER else "Lax"
+)
+app.config["SESSION_COOKIE_SECURE"] = IS_RENDER
 
+# Allow local development and deployed GitHub Pages frontend
 CORS(
     app,
     supports_credentials=True,
-    origins=["http://127.0.0.1:5500"]
+    origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "https://naveenkumarp2006-hash.github.io"
+    ]
 )
 
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
@@ -283,7 +301,7 @@ def predict():
             verbose=0
         )[0]
 
-        # DEBUG INFORMATION
+        # Debug information
         print("\n========== PREDICTION DEBUG ==========")
 
         print("Image:", safe_name)
@@ -303,10 +321,7 @@ def predict():
             print(
                 class_names[int(index)],
                 ":",
-                round(
-                    float(predictions[index]) * 100,
-                    2
-                ),
+                round(float(predictions[index]) * 100, 2),
                 "%"
             )
 
@@ -323,7 +338,7 @@ def predict():
             predictions[predicted_index]
         ) * 100
 
-        # Get treatment information
+        # Get existing treatment information
         treatment_info = TREATMENT_DATA.get(
             predicted_disease,
             {
@@ -338,6 +353,12 @@ def predict():
             }
         )
 
+        # Add detailed farmer recommendations
+        detailed_info = get_detailed_recommendation(
+            predicted_disease,
+            treatment_info
+        )
+
         # Build top 3 predictions
         top_predictions = []
 
@@ -346,14 +367,11 @@ def predict():
             disease_name = class_names[int(index)]
 
             top_predictions.append({
-
                 "disease": disease_name,
-
                 "confidence": round(
                     float(predictions[index]) * 100,
                     2
                 )
-
             })
 
         # Save prediction in database
@@ -365,27 +383,19 @@ def predict():
         )
 
         return jsonify({
-
             "success": True,
-
             "result": {
-
                 "predicted_disease": predicted_disease,
-
                 "confidence": round(confidence, 2),
-
-                "status": treatment_info["status"],
-
-                "symptoms": treatment_info["symptoms"],
-
-                "treatment": treatment_info["treatment"],
-
-                "prevention": treatment_info["prevention"],
-
+                "status": detailed_info["status"],
+                "symptoms": detailed_info["symptoms"],
+                "treatment": detailed_info["treatment"],
+                "prevention": detailed_info["prevention"],
+                "causes": detailed_info["causes"],
+                "spread": detailed_info["spread"],
+                "farmer_guidance": detailed_info["farmer_guidance"],
                 "top_predictions": top_predictions
-
             }
-
         })
 
     except Exception as error:
@@ -393,11 +403,8 @@ def predict():
         print("Prediction error:", error)
 
         return jsonify({
-
             "success": False,
-
             "message": "Unable to process this image. Please try another image."
-
         }), 400
 
     finally:
@@ -416,13 +423,9 @@ def history():
     records = get_all_predictions(user_id)
 
     return jsonify({
-
         "success": True,
-
         "total_records": len(records),
-
         "history": records
-
     })
 
 
@@ -431,11 +434,8 @@ def history():
 def file_too_large(error):
 
     return jsonify({
-
         "success": False,
-
         "message": "Image size must not exceed 5 MB."
-
     }), 413
 
 
