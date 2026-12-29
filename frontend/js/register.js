@@ -1,9 +1,10 @@
-
 const API_URL = "https://smart-agriculture-backend-pavm.onrender.com";
 
 const registerForm = document.getElementById("registerForm");
 const message = document.getElementById("registerMessage");
-const registerBtn = registerForm.querySelector('button[type="submit"]');
+
+// Find the Create Account button without depending on its type attribute.
+const registerBtn = registerForm.querySelector("button");
 
 registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -54,7 +55,8 @@ registerForm.addEventListener("submit", async function (event) {
             throw new Error(data.message || "Registration failed.");
         }
 
-        message.textContent = "Registration successful! Redirecting to login...";
+        message.textContent =
+            "Registration successful! Redirecting to login...";
         message.style.color = "green";
 
         registerForm.reset();
@@ -66,7 +68,8 @@ registerForm.addEventListener("submit", async function (event) {
     } catch (error) {
         console.error("Registration error:", error);
 
-        message.textContent = error.message || "Unable to connect to the server.";
+        message.textContent =
+            error.message || "Unable to connect to the server.";
         message.style.color = "red";
 
     } finally {
